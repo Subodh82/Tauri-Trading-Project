@@ -1,0 +1,3 @@
+.left-dock { resize: horizontal; overflow: auto; flex: 0 1 239px; }
+.right-dock { resize: horizontal; overflow: auto; flex: 0 1 256px; }
+.toolbox { resize: vertical; overflow: auto; flex: 0 1 243px; }

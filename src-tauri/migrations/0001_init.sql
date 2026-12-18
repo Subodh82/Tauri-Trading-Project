@@ -1,0 +1,10 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE accounts(id INTEGER PRIMARY KEY, name TEXT NOT NULL, currency TEXT NOT NULL DEFAULT 'USD', balance REAL NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE symbols(symbol TEXT PRIMARY KEY, contract_size REAL NOT NULL, tick_size REAL NOT NULL, margin_rate REAL NOT NULL);
+CREATE TABLE orders(id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES accounts(id), symbol TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, order_type TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE positions(id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES accounts(id), order_id INTEGER REFERENCES orders(id), symbol TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, entry REAL NOT NULL, stop_loss REAL, take_profit REAL, opened_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE deals(id INTEGER PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES accounts(id), position_id INTEGER, symbol TEXT NOT NULL, side TEXT NOT NULL, volume REAL NOT NULL, price REAL NOT NULL, profit REAL NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE candles(symbol TEXT NOT NULL, timeframe_seconds INTEGER NOT NULL, time INTEGER NOT NULL, open REAL NOT NULL, high REAL NOT NULL, low REAL NOT NULL, close REAL NOT NULL, volume INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(symbol,timeframe_seconds,time));
+CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+INSERT INTO accounts(id,name,currency,balance) VALUES(1,'Demo account','USD',10000);
+INSERT INTO settings(key,value) VALUES('theme','dark'),('layout','{}');
