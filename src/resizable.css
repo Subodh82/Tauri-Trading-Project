@@ -1,3 +1,4 @@
 .left-dock { resize: horizontal; overflow: auto; flex: 0 1 239px; }
 .right-dock { resize: horizontal; overflow: auto; flex: 0 1 256px; }
 .toolbox { resize: vertical; overflow: auto; flex: 0 1 243px; }
+.error-note { margin-top: 10px; color: #ff8791; background: #361e27; border: 1px solid #653340; border-radius: 4px; padding: 8px; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }

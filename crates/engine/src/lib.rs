@@ -93,7 +93,12 @@ pub fn validate_order(
     if !price.is_finite() || price <= 0.0 {
         return Err("Price must be positive and finite".into());
     }
-    let required = volume * spec.contract_size * price * spec.margin_rate;
+    let margin_price = if spec.symbol.starts_with("USD") {
+        1.0
+    } else {
+        price
+    };
+    let required = volume * spec.contract_size * margin_price * spec.margin_rate;
     if required > free_margin {
         return Err(format!("Insufficient free margin: need {required:.2}"));
     }

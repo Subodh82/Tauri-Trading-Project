@@ -297,3 +297,26 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("error while running Atlas Virtual Terminal");
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn migration_creates_seeded_demo_account_and_is_idempotent() {
+        let db = Connection::open_in_memory().unwrap();
+        ensure_db(&db).unwrap();
+        ensure_db(&db).unwrap();
+        let (name, balance): (String, f64) = db
+            .query_row("SELECT name,balance FROM accounts WHERE id=1", [], |row| {
+                Ok((row.get(0)?, row.get(1)?))
+            })
+            .unwrap();
+        let symbols: i64 = db
+            .query_row("SELECT COUNT(*) FROM symbols", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(name, "Demo account");
+        assert_eq!(balance, 10_000.0);
+        assert_eq!(symbols, 6);
+    }
+}

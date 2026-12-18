@@ -47,6 +47,8 @@ CI runs these checks across Windows, macOS and Linux. To package locally, run `n
 4. Close a position and explain balance/equity and the local SQLite account state.
 5. Show `docs/ARCHITECTURE.md`, `docs/API.md`, and the Rust workspace crates.
 
+Verification results are recorded in `docs/TEST_REPORT.md`.
+
 ## Scope
 
 The brief referenced separate specification Sections 6, 7 and 9, but those sections were not included in the supplied text. This implementation documents explicit initial contract/margin assumptions. The current UI chart and quotes are demonstrative simulation data; provider streaming, complete pending/SL/TP/hedging/stop-out workflows, full migration management, export/reporting, localization and installer signing remain follow-on work. See the architecture and API documents for the current boundary.
